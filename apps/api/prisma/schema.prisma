@@ -1,0 +1,90 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Station {
+  id        String   @id @default(uuid())
+  name      String
+  latitude  Float
+  longitude Float
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Track {
+  id          String   @id @default(uuid())
+  fromStation String
+  toStation   String
+  distance    Float
+  createdAt   DateTime @default(now())
+}
+
+model Train {
+  id        String   @id @default(uuid())
+  name      String
+  type      String   // Passenger, Freight
+  capacity  Int
+  createdAt DateTime @default(now())
+}
+
+model Schedule {
+  id            String   @id @default(uuid())
+  trainId       String
+  departureTime DateTime
+  arrivalTime   DateTime
+  route         String[]
+  createdAt     DateTime @default(now())
+}
+
+model Signal {
+  id        String   @id @default(uuid())
+  trackId   String
+  position  Float
+  status    String
+  createdAt DateTime @default(now())
+}
+
+model Crossing {
+  id        String   @id @default(uuid())
+  trackId   String
+  position  Float
+  status    String
+  createdAt DateTime @default(now())
+}
+
+model WeatherZone {
+  id         String   @id @default(uuid())
+  region     String
+  condition  String
+  severity   Int
+  createdAt  DateTime @default(now())
+}
+
+model AccidentZone {
+  id          String   @id @default(uuid())
+  trackId     String
+  description String
+  severity    String
+  createdAt   DateTime @default(now())
+}
+
+model DelayLog {
+  id        String   @id @default(uuid())
+  trainId   String
+  delayMins Int
+  reason    String
+  createdAt DateTime @default(now())
+}
+
+model TrainPositionLog {
+  id        String   @id @default(uuid())
+  trainId   String
+  trackId   String
+  position  Float
+  timestamp DateTime @default(now())
+}

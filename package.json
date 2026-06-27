@@ -1,0 +1,17 @@
+{
+  "name": "alpha-logistic",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Railway simulation and monitoring platform",
+  "scripts": {
+    "dev": "pnpm --parallel -r dev",
+    "build": "pnpm -r build",
+    "lint": "pnpm -r lint",
+    "clean": "pnpm -r clean"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5",
+    "prettier": "^3.2.5",
+    "eslint": "^9.0.0"
+  }
+}
